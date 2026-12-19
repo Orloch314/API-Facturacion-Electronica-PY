@@ -57,6 +57,16 @@ Cada petición de negocio requiere `X-API-Key`. Si la clave tiene más de un con
 
 `/issue`, lotes y eventos requieren `Idempotency-Key`. Reutilice la misma clave y el mismo cuerpo al repetir una petición HTTP. Un intento de envío con resultado incierto entra en reconciliación por consulta, sin reenvío automático. Los lotes se consultan a partir de diez minutos. Los eventos inciertos requieren reconciliación operativa. Tras el máximo de 12 consultas, un documento sin resultado terminal queda como `Incierto`. La reserva de numeración persiste en este MVP, incluidos los rechazos. Consulte [el estado del proyecto](STATO_ATTUALE_PROGETTO.md) para los límites de esta primera versión.
 
+## Acceso técnico al VPS
+
+Abra un túnel con la cuenta y la llave SSH autorizadas del VPS. Sustituya `usuario@vps-autorizado` por el destino y mantenga la escucha local en loopback.
+
+```sh
+ssh -N -T -o ExitOnForwardFailure=yes -o StrictHostKeyChecking=yes -L 127.0.0.1:55196:127.0.0.1:5196 usuario@vps-autorizado
+```
+
+Con el túnel abierto, use [health](http://127.0.0.1:55196/health) y [Swagger](http://127.0.0.1:55196/swagger). La URL base para el cliente C# es `http://127.0.0.1:55196/` y el contribuyente sintético es `80000000`. En el perfil Windows que recibió la credencial, cárguela en memoria con `Import-Clixml (Join-Path $env:LOCALAPPDATA 'SifenAPI/pruebas.credential.clixml')` y use `.GetNetworkCredential().Password` para pasársela al cliente. Use el proveedor de secretos de Tributa si prueba desde otro entorno autorizado. El despliegue actual admite generación y validación sintéticas con transmisión SIFEN desactivada. [Detalle del despliegue y rollback](STATO_ATTUALE_PROGETTO.md#fase-5b--publicación-y-despliegue)
+
 ## Perfil fiscal y verificación
 
 El perfil de generación incluye factura nacional B2B con RUC y B2C nominativa con cédula paraguaya o pasaporte, venta de bienes o servicios, efectivo y crédito a plazo, IVA 5/10%, parcial, exento y exonerado. Incluye PYG, USD y EUR, cambio global y por ítem, ajustes unitarios y descuento global porcentual. Las notas de crédito y débito tienen soporte local inicial con un CDC asociado. Los subconjuntos y combinaciones ensayados constan en el estado del proyecto.
