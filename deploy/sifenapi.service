@@ -1,0 +1,24 @@
+[Unit]
+Description=Sifen API de pruebas
+After=network.target postgresql@18-main.service
+
+[Service]
+Type=exec
+User=sifenapi
+Group=sifenapi
+WorkingDirectory=/var/www/sifenapi/current
+EnvironmentFile=/etc/sifenapi/sifenapi.env
+ExecStart=/var/www/sifenapi/current/SifenAPI.Web --urls http://127.0.0.1:5196
+Restart=on-failure
+RestartSec=4s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

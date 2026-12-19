@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="SifenAPI.Core/SifenAPI.Core.csproj" />
+  <Project Path="SifenAPI.Tests/SifenAPI.Tests.csproj" />
+  <Project Path="SifenAPI.Web/SifenAPI.Web.csproj" />
+</Solution>

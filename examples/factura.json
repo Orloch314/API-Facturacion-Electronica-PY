@@ -1,0 +1,40 @@
+{
+  "emisor": {
+    "ruc": "80000000",
+    "dv": "5",
+    "tipoContribuyente": 2,
+    "nombre": "Emisor sintético",
+    "direccion": "Dirección sintética 123",
+    "numeroCasa": 123,
+    "departamento": 1,
+    "nombreDepartamento": "CAPITAL",
+    "ciudad": 1,
+    "nombreCiudad": "ASUNCION",
+    "telefono": "021123456",
+    "email": "sintetico@example.invalid",
+    "actividad": "47111",
+    "nombreActividad": "Venta de mercaderías"
+  },
+  "receptor": {
+    "nombre": "Receptor sintético",
+    "ruc": "80000001",
+    "dv": "3"
+  },
+  "timbrado": "12345678",
+  "establecimiento": "001",
+  "puntoExpedicion": "001",
+  "numero": "0000001",
+  "inicioTimbrado": "2026-01-01",
+  "fechaEmision": "2026-12-13T10:00:00",
+  "codigoSeguridad": "000000001",
+  "items": [
+    {
+      "codigo": "SYN01",
+      "descripcion": "Artículo sintético",
+      "unidad": 77,
+      "nombreUnidad": "UNI",
+      "cantidad": 1,
+      "precioUnitario": 110
+    }
+  ]
+}

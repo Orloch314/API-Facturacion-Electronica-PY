@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <SifenSchema Include="Schemas/Official/*.xsd" />
+    <EmbeddedResource Include="@(SifenSchema)" />
+  </ItemGroup>
+  <Target Name="RequireSifenSchemas" BeforeTargets="PrepareForBuild">
+    <ReadLinesFromFile File="Schemas/sifen-v150.sha256">
+      <Output TaskParameter="Lines" ItemName="ExpectedSifenSchema" />
+    </ReadLinesFromFile>
+    <Error Condition="'@(SifenSchema->Count())' != '@(ExpectedSifenSchema->Count())'"
+           Text="Faltan los XSD oficiales de SIFEN. Ejecute pwsh -File tools/Get-SifenSchemas.ps1." />
+  </Target>
+</Project>

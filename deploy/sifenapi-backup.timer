@@ -1,0 +1,9 @@
+[Unit]
+Description=Copia diaria de la base de pruebas Sifen API
+
+[Timer]
+OnCalendar=*-*-* 03:05:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target
